@@ -1,0 +1,5 @@
+DNS: FAIL
+HTTPS: FAIL
+Supabase client: PASS
+API request: FAIL
+Exact error: HTTPS Error: getaddrinfo ENOTFOUND krcihrvjnjznmscnfdji.supabase.co

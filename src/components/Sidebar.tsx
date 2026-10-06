@@ -1,4 +1,5 @@
-import { Clock, MessageSquare, Plus, Trash2, Ghost } from "lucide-react";
+import { Clock, MessageSquare, Plus, Trash2, Ghost, Landmark } from "lucide-react";
+import { Link } from "react-router-dom";
 import { ChatSession } from "@/hooks/useChatStorage";
 
 interface SidebarProps {
@@ -30,7 +31,7 @@ export const Sidebar = ({
         isOpen ? "w-72 left-0" : "-left-72 md:left-0 md:w-0 overflow-hidden"
       }`}
     >
-      <div className="p-4 flex-shrink-0">
+      <div className="p-4 flex-shrink-0 space-y-2">
         <button
           onClick={onNewChat}
           className="w-full flex items-center gap-3 px-4 py-3 bg-white/[0.03] hover:bg-white/[0.08] transition-colors rounded-xl border border-white/10 text-white/90 text-sm font-sans font-medium"
@@ -38,6 +39,13 @@ export const Sidebar = ({
           <Plus className="w-4 h-4 text-white/50" />
           New chat
         </button>
+        <Link
+          to="/legal-aid"
+          className="w-full flex items-center gap-3 px-4 py-3 bg-primary/10 hover:bg-primary/20 transition-colors rounded-xl border border-primary/20 text-primary text-sm font-sans font-medium"
+        >
+          <Landmark className="w-4 h-4" />
+          Legal Aid Directory
+        </Link>
       </div>
 
       <div className="flex-1 overflow-y-auto px-3 py-2 space-y-1 scrollbar-custom">

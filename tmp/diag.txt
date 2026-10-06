@@ -1,0 +1,5 @@
+
+A. Environment URL loaded: krcihrvjnjznmscnfdji.supabase.co
+B. DNS resolution: FAIL (ENOTFOUND)
+C. HTTPS connectivity: Checking...
+C. HTTPS connectivity: FAIL (getaddrinfo ENOTFOUND krcihrvjnjznmscnfdji.supabase.co)

@@ -9,6 +9,7 @@ import LandingPage from "./pages/LandingPage";
 import CaseAnalysis from "./pages/CaseAnalysis";
 import AuthPage from "./pages/AuthPage";
 import NotFound from "./pages/NotFound";
+import LegalAidDirectory from "./pages/LegalAidDirectory";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +25,7 @@ const App = () => (
               <Route path="/" element={<LandingPage />} />
               <Route path="/auth" element={<AuthPage />} />
               <Route path="/analyze" element={<CaseAnalysis />} />
+              <Route path="/legal-aid" element={<LegalAidDirectory />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>

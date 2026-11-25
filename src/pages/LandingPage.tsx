@@ -85,8 +85,8 @@ export const LandingPage = () => {
 
   const domains = [
     { icon: "⚖", title: t.domainMVATitle, description: t.domainMVADesc },
-    { icon: "🌐", title: t.domainITTitle,  description: t.domainITDesc },
-    { icon: "📜", title: t.domainIPCTitle, description: t.domainIPCDesc },
+    { icon: "🧭", title: t.domainITTitle,  description: t.domainITDesc },
+    { icon: "📍", title: t.domainIPCTitle, description: t.domainIPCDesc },
   ];
 
   const steps = [
@@ -109,6 +109,10 @@ export const LandingPage = () => {
           <div className="hidden md:flex items-center gap-8 font-sans text-xs uppercase tracking-widest text-white/50 font-medium">
             <a href="#domains" className="hover:text-white transition-colors">{t.navDomains}</a>
             <a href="#about" className="hover:text-white transition-colors">{t.navAbout}</a>
+            <a href="http://localhost:5173" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-primary flex items-center gap-1">
+              {t.navDocIntelligence} 
+              <ArrowRight className="w-3 h-3" />
+            </a>
           </div>
           <div className="flex items-center gap-4">
             <LanguageSwitcher />

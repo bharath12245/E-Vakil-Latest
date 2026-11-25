@@ -32,7 +32,7 @@ export function useLegalAid(params?: FetchParams) {
       const { data, error } = await query
         .order('state', { ascending: true })
         .order('is_verified', { ascending: false })
-        .limit(100);
+        .limit(500);
 
       if (error) {
         throw new Error(error.message);

@@ -1,17 +1,9 @@
 import { FileText } from "lucide-react";
 import { LegalResponseCard } from "./LegalResponseCard";
 import { FollowUpChips } from "./FollowUpChips";
+import type { LegalSection, RelevanceStatus } from "@/lib/types/legal";
 
-export interface LegalSection {
-  id: string;
-  sectionName: string;
-  confidence: number;
-  applicableLaw: string;
-  explanation: string;
-  punishment: string;
-  whatToDo: string;
-  whereToFile: string;
-}
+export type { LegalSection, RelevanceStatus };
 
 interface LegalOutputPanelProps {
   sections: LegalSection[];

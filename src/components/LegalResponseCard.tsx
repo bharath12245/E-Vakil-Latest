@@ -1,28 +1,51 @@
 import { useState } from "react";
-import { ChevronDown, Shield, BookOpen, Gavel, MapPin, Wrench } from "lucide-react";
-
-interface LegalSection {
-  id: string;
-  sectionName: string;
-  confidence: number;
-  applicableLaw: string;
-  explanation: string;
-  punishment: string;
-  whatToDo: string;
-  whereToFile: string;
-}
+import { ChevronDown, Shield, BookOpen, Gavel, MapPin, Wrench, CheckCircle2, AlertCircle, ExternalLink, FileCheck } from "lucide-react";
+import type { LegalSection, RelevanceStatus } from "@/lib/types/legal";
 
 interface LegalResponseCardProps {
   section: LegalSection;
   index: number;
 }
 
-const ConfidenceBadge = ({ value }: { value: number }) => {
-  const cls =
-    value >= 75 ? "badge-high" : value >= 50 ? "badge-medium" : "badge-low";
+const ConfidenceBadge = ({ value }: { value: RelevanceStatus | string | number }) => {
+  let label = "Potentially relevant";
+  let cls = "badge-medium";
+
+  if (typeof value === "string") {
+    const lower = value.toLowerCase();
+    if (lower.includes("strongly")) {
+      label = "Strongly relevant";
+      cls = "badge-high";
+    } else if (lower.includes("potentially")) {
+      label = "Potentially relevant";
+      cls = "badge-medium";
+    } else if (lower.includes("requires") || lower.includes("additional")) {
+      label = "Requires additional facts";
+      cls = "badge-low";
+    } else if (lower.includes("not established")) {
+      label = "Not established";
+      cls = "badge-low";
+    } else {
+      label = value;
+      cls = "badge-medium";
+    }
+  } else if (typeof value === "number") {
+    // Backward compatibility with legacy stored sessions
+    if (value >= 75) {
+      label = "Strongly relevant";
+      cls = "badge-high";
+    } else if (value >= 50) {
+      label = "Potentially relevant";
+      cls = "badge-medium";
+    } else {
+      label = "Requires additional facts";
+      cls = "badge-low";
+    }
+  }
+
   return (
     <span className={`text-xs font-sans font-semibold px-2.5 py-1 rounded-full ${cls}`}>
-      {value}% Confidence
+      {label}
     </span>
   );
 };
@@ -66,6 +89,10 @@ const CollapsibleBlock = ({ icon, label, children, defaultOpen = false }: Collap
 export const LegalResponseCard = ({ section, index }: LegalResponseCardProps) => {
   const [expanded, setExpanded] = useState(false);
 
+  const hasIngredients =
+    (section.supportedIngredients && section.supportedIngredients.length > 0) ||
+    (section.missingIngredients && section.missingIngredients.length > 0);
+
   return (
     <div
       className="bg-white/[0.03] border border-white/10 rounded-[20px] overflow-hidden animate-fade-in shadow-xl hover:border-primary/20 transition-colors duration-500"
@@ -80,7 +107,14 @@ export const LegalResponseCard = ({ section, index }: LegalResponseCardProps) =>
               {section.sectionName}
             </h3>
           </div>
-          <ConfidenceBadge value={section.confidence} />
+          <div className="flex items-center gap-2">
+            <ConfidenceBadge value={section.confidence} />
+            {section.sourceName && (
+              <span className="inline-flex items-center gap-1 text-[10px] font-sans text-primary/80 bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full">
+                <FileCheck className="w-3 h-3 text-primary" /> Verified Source
+              </span>
+            )}
+          </div>
         </div>
         <button
           onClick={() => setExpanded(!expanded)}
@@ -107,18 +141,70 @@ export const LegalResponseCard = ({ section, index }: LegalResponseCardProps) =>
             <CollapsibleBlock icon={<Shield className="w-3.5 h-3.5" />} label="📌 Applicable Law" defaultOpen>
               {section.applicableLaw}
             </CollapsibleBlock>
+
             <CollapsibleBlock icon={<BookOpen className="w-3.5 h-3.5" />} label="📖 Explanation in Simple Terms" defaultOpen>
               {section.explanation}
             </CollapsibleBlock>
+
+            {/* Phase 2: Statutory Elements & Ingredients Assessment */}
+            {hasIngredients && (
+              <CollapsibleBlock icon={<CheckCircle2 className="w-3.5 h-3.5" />} label="🔍 Statutory Ingredients & Facts Assessment" defaultOpen>
+                <div className="space-y-3 text-xs font-sans">
+                  {section.supportedIngredients && section.supportedIngredients.length > 0 && (
+                    <div>
+                      <span className="text-emerald-400 font-semibold block mb-1">✓ Statutory Elements Supported by Your Facts:</span>
+                      <ul className="list-disc pl-5 space-y-1 text-white/80">
+                        {section.supportedIngredients.map((ing, i) => (
+                          <li key={i}>{ing}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {section.missingIngredients && section.missingIngredients.length > 0 && (
+                    <div className="pt-1 border-t border-white/5">
+                      <span className="text-amber-400 font-semibold block mb-1">⚠ Facts Requiring Verification / Missing:</span>
+                      <ul className="list-disc pl-5 space-y-1 text-white/70">
+                        {section.missingIngredients.map((msg, i) => (
+                          <li key={i}>{msg}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </CollapsibleBlock>
+            )}
+
             <CollapsibleBlock icon={<Gavel className="w-3.5 h-3.5" />} label="⚖ Possible Punishment">
               {section.punishment}
             </CollapsibleBlock>
+
             <CollapsibleBlock icon={<Wrench className="w-3.5 h-3.5" />} label="🛠 What You Can Do">
               {section.whatToDo}
             </CollapsibleBlock>
+
             <CollapsibleBlock icon={<MapPin className="w-3.5 h-3.5" />} label="🏛 Where to File Complaint">
               {section.whereToFile}
             </CollapsibleBlock>
+
+            {/* Phase 2: Authoritative Source Link & Metadata */}
+            {section.sourceName && (
+              <div className="pt-2 px-2 flex items-center justify-between text-[11px] font-sans text-white/40 border-t border-white/5">
+                <span>
+                  Official Source: <strong className="text-white/60">{section.sourceName}</strong>
+                </span>
+                {section.sourceUrl && (
+                  <a
+                    href={section.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary hover:underline inline-flex items-center gap-1"
+                  >
+                    View Gazette / India Code <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>

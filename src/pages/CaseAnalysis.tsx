@@ -58,8 +58,8 @@ export const CaseAnalysis = () => {
   const simulateAIResponse = async (currentMsgs: Message[], userInput: string) => {
     setIsLoading(true);
 
-    // Get the response directly from Google Gemini Live!
-    const { replyText, sections } = await generateLegalResponse(currentMsgs.slice(0, -1), userInput);
+    // Get the response via secure Edge Function (or local dev engine) with full multi-turn context and language code
+    const { replyText, sections } = await generateLegalResponse(currentMsgs.slice(0, -1), userInput, lang.code);
 
     const aiMsg: Message = {
       id: `ai-${Date.now()}`,

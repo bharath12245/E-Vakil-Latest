@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState } from "react";
 
 // ── Language codes ────────────────────────────────────────────────────────────
-export type LangCode = "en" | "hi" | "ta" | "te" | "bn";
+export type LangCode = "en" | "hi" | "kn" | "ta" | "te" | "bn";
 
 export interface Language {
   code: LangCode;
@@ -14,6 +14,7 @@ export interface Language {
 export const LANGUAGES: Language[] = [
   { code: "en", label: "English",    labelEn: "English",  speechLang: "en-IN", dir: "ltr" },
   { code: "hi", label: "हिन्दी",      labelEn: "Hindi",    speechLang: "hi-IN", dir: "ltr" },
+  { code: "kn", label: "ಕನ್ನಡ",      labelEn: "Kannada",  speechLang: "kn-IN", dir: "ltr" },
   { code: "ta", label: "தமிழ்",       labelEn: "Tamil",    speechLang: "ta-IN", dir: "ltr" },
   { code: "te", label: "తెలుగు",      labelEn: "Telugu",   speechLang: "te-IN", dir: "ltr" },
   { code: "bn", label: "বাংলা",       labelEn: "Bengali",  speechLang: "bn-IN", dir: "ltr" },
@@ -315,6 +316,64 @@ const T: Record<LangCode, Translations> = {
     viewDetails: "వివరాలు చూడండి",
     collapse: "కుదించు",
     confidenceLabel: "విశ్వాసం",
+  },
+
+  kn: {
+    navDomains: "ವಿಭಾಗಗಳು",
+    navAbout: "ಪರಿಚಯ",
+    navStartAnalysis: "ವಿಶ್ಲೇಷಣೆ ಪ್ರಾರಂಭಿಸಿ",
+    navDocIntelligence: "ದಾಖಲೆ ಬುದ್ಧಿಮತ್ತೆ",
+    navBeta: "ಬೀಟಾ",
+
+    heroTag: "AI ಕಾನೂನು ಶಿಕ್ಷಣ ವೇದಿಕೆ",
+    heroSubtitle: "ಭಾರತೀಯ ನಾಗರಿಕರಿಗಾಗಿ AI ಕಾನೂನು ಸಹಾಯಕ",
+    heroDesc: "ನಿಮ್ಮ ಕಾನೂನು ಹಕ್ಕುಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ಅನ್ವಯವಾಗುವ ಕಾನೂನುಗಳನ್ನು ತಿಳಿಯಿರಿ. ವಿಶ್ವಾಸದಿಂದ ಮುಂದಿನ ಹೆಜ್ಜೆ ಇಡಿ.",
+    heroCta: "ಪ್ರಕರಣದ ವಿಶ್ಲೇಷಣೆ ಪ್ರಾರಂಭಿಸಿ",
+    pillMVA: "ಮೋಟಾರು ವಾಹನ ಕಾಯ್ದೆ",
+    pillIT: "ಐಟಿ ಕಾಯ್ದೆ 2000",
+    pillIPC: "ಭಾರತೀಯ ನ್ಯಾಯ ಸಂಹಿತೆ",
+
+    domainsLabel: "ಸಾಮರ್ಥ್ಯಗಳು",
+    domainsTitle: "e-Vakil ನ ಪ್ರಮುಖ ವೈಶಿಷ್ಟ್ಯಗಳು",
+    domainsSubtitle: "ಯಾವುದೇ ಕಾನೂನು ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿ ನಿಮಗೆ ನ್ಯಾಯದ ಮಾರ್ಗ ತೋರಿಸಲು ವಿನ್ಯಾಸಗೊಳಿಸಲಾಗಿದೆ.",
+    domainExplore: "ವೈಶಿಷ್ಟ್ಯವನ್ನು ಅನ್ವೇಷಿಸಿ",
+    domainMVATitle: "ಸಮಗ್ರ ಕಾನೂನು ವಿಶ್ಲೇಷಣೆ",
+    domainMVADesc: "ದಿವಾಣಿ, ಅಪರಾಧ, ಕಾರ್ಪೊರೇಟ್ ಮತ್ತು ಕೌಟುಂಬಿಕ ವಿವಾದಗಳು ಸೇರಿದಂತೆ ಭಾರತೀಯ ಕಾನೂನಿನ ಎಲ್ಲಾ ಪ್ರಮುಖ ಕ್ಷೇತ್ರಗಳನ್ನು ವಿಶ್ಲೇಷಿಸುತ್ತದೆ.",
+    domainITTitle: "ಕಾರ್ಯಸಾಧ್ಯ ಮಾರ್ಗದರ್ಶನ",
+    domainITDesc: "ಕಾನೂನು ಹಕ್ಕುಗಳು, ದಂಡಗಳು ಮತ್ತು ದೂರನ್ನು ಎಲ್ಲಿ ದಾಖಲಿಸಬೇಕು ಎಂಬುದರ ಬಗ್ಗೆ ಸ್ಪಷ್ಟ ಹಂತಗಳನ್ನು ಒದಗಿಸುತ್ತದೆ.",
+    domainIPCTitle: "ಉಚಿತ ಕಾನೂನು ನೆರವು ಡೈರೆಕ್ಟರಿ",
+    domainIPCDesc: "ನಿಮ್ಮ ಸಮೀಪವಿರುವ ಅಧಿಕೃತ ಉಚಿತ ಕಾನೂನು ಸೇವಾ ಪ್ರಾಧಿಕಾರಗಳನ್ನು ತಕ್ಷಣವೇ ಹುಡುಕಿ ಸಂಪರ್ಕಿಸಿ.",
+
+    howLabel: "ಇದು ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ",
+    howTitle: "ಕಾನೂನು ಸ್ಪಷ್ಟತೆಗೆ ಮೂರು ಹಂತಗಳು",
+    step1Title: "ನಿಮ್ಮ ಸಮಸ್ಯೆಯನ್ನು ವಿವರಿಸಿ",
+    step1Desc: "ಸರಳ ಭಾಷೆಯಲ್ಲಿ ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಯನ್ನು ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ಮಾತನಾಡಿ — ಯಾವುದೇ ಕಾನೂನು ಪರಿಭಾಷೆಯ ಅಗತ್ಯವಿಲ್ಲ.",
+    step2Title: "AI ಕಾನೂನುಗಳನ್ನು ವಿಶ್ಲೇಷಿಸುತ್ತದೆ",
+    step2Desc: "ಮೋಟಾರು ವಾಹನ ಕಾಯ್ದೆ, ಐಟಿ ಕಾಯ್ದೆ ಮತ್ತು BNS ನಲ್ಲಿ ಅನ್ವಯವಾಗುವ ಸೆಕ್ಷನ್‌ಗಳನ್ನು e-Vakil ಗುರುತಿಸುತ್ತದೆ.",
+    step3Title: "ಕ್ರಮ ಕೈಗೊಳ್ಳಿ",
+    step3Desc: "ದೂರು ದಾಖಲಿಸುವ ವಿಧಾನ, ದಂಡಗಳು ಮತ್ತು ಹಕ್ಕುಗಳ ಬಗ್ಗೆ ಕ್ರಮಬದ್ಧ ಮಾರ್ಗದರ್ಶನ ಪಡೆಯಿರಿ.",
+
+    disclaimer: "e-Vakil ಕಾನೂನು ಶಿಕ್ಷಣ ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತದೆ; ಇದು ನ್ಯಾಯಾಂಗ ತೀರ್ಪಲ್ಲ ಅಥವಾ ವಕೀಲರ ಪರ್ಯಾಯವಲ್ಲ.",
+
+    caseTitle: "ಪ್ರಕರಣ ವಿಶ್ಲೇಷಣೆ",
+    chatPanelTitle: "ಪ್ರಕರಣದ ವಿವರ",
+    outputPanelTitle: "ಕಾನೂನು ವಿಶ್ಲೇಷಣೆ",
+    aiActive: "AI ಸಕ್ರಿಯವಾಗಿದೆ",
+    chatEmptyTitle: "ನಿಮ್ಮ ಕಾನೂನು ಸಮಸ್ಯೆಯನ್ನು ವಿವರಿಸಿ",
+    chatEmptyDesc: "ನಿಮ್ಮ ಸಮಸ್ಯೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ಮಾತನಾಡಿ, e-Vakil ಅನ್ವಯವಾಗುವ ಕಾನೂನುಗಳನ್ನು ಗುರುತಿಸುತ್ತದೆ.",
+    inputPlaceholder: "ನಿಮ್ಮ ಕಾನೂನು ಪರಿಸ್ಥಿತಿಯನ್ನು ವಿವರಿಸಿ...",
+
+    voiceListening: "ಕೇಳಿಸಿಕೊಳ್ಳುತ್ತಿದೆ...",
+    voiceInactive: "ಧ್ವನಿ ನಿಷ್ಕ್ರಿಯವಾಗಿದೆ",
+
+    outputEmptyTitle: "ಕಾನೂನು ವಿಶ್ಲೇಷಣೆ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ",
+    outputEmptyDesc: "ನಿಮ್ಮ ಸಮಸ್ಯೆಯನ್ನು ವಿವರಿಸಿದ ನಂತರ, ಅನ್ವಯವಾಗುವ ಕಾನೂನು ಸೆಕ್ಷನ್‌ಗಳು ಇಲ್ಲಿ ಪ್ರದರ್ಶನಗೊಳ್ಳುತ್ತವೆ.",
+    followUpLabel: "ಸ್ಪಷ್ಟೀಕರಣ ಅಗತ್ಯವಿದೆ — ದಯವಿಟ್ಟು ಆಯ್ಕೆಮಾಡಿ:",
+    disclaimerShort: "⚖ e-Vakil ಕಾನೂನು ಶಿಕ್ಷಣ ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತದೆ, ನ್ಯಾಯಾಂಗ ತೀರ್ಪಲ್ಲ.",
+
+    viewDetails: "ವಿವರಗಳನ್ನು ನೋಡಿ",
+    collapse: "ಕುಗ್ಗಿಸಿ",
+    confidenceLabel: "ಪ್ರಸ್ತುತತೆ",
   },
 
   bn: {
